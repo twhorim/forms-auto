@@ -2,7 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>구글 워크스페이스 &amp; AI 음악 실습</title>
-<meta name="claude:search" content="교원 기초연수용 실습 페이지로, 구글 문서 공유, 구글 설문 만들기, Gemini와 Apps Script로 설문·퀴즈 자동 생성, SUNO로 교과 개념송 만들기를 단계별 체크리스트로 따라 합니다. 프롬프트 생성기, 문서 주소 변환기, 퀴즈 데이터 검사·코드 합치기 도구와 복사 버튼이 있습니다. 탭으로 나뉜 연수 워크북 형태입니다.">
+<meta name="claude:search" content="교원 기초연수용 실습 페이지로, 구글 문서 공유와 숏.한국·Bitly 단축 주소 안내, 구글 설문 만들기, Gemini와 Apps Script로 설문·퀴즈 자동 생성, SUNO로 교과 개념송 만들기를 단계별 체크리스트로 따라 합니다. 프롬프트 생성기, 문서 주소 변환기, 퀴즈 데이터 검사·코드 합치기 도구와 복사 버튼이 있습니다. 탭으로 나뉜 연수 워크북 형태입니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@700&display=swap" rel="stylesheet">
 <style>
@@ -99,7 +99,7 @@ th{color:var(--mut);font-weight:500;font-size:14px}
 
 <section class="view" id="v-share">
   <h2>1부. 구글 문서 공유</h2>
-  <div class="goal"><b>목표</b> 누구에게, 어디까지 열어 줄지 정확히 설정하고 URL만 바꿔 사본·미리보기·PDF로 배포합니다.</div>
+  <div class="goal"><b>목표</b> 누구에게, 어디까지 열어 줄지 정확히 설정하고, URL만 바꿔 사본·미리보기·PDF로 배포하며, 단축 주소·QR로 쉽게 나눠 줍니다.</div>
   <h3>두 가지 스위치</h3>
   <div class="scroll"><table class="stack"><thead><tr><th>구분</th><th>선택지</th><th>학교 활용</th></tr></thead><tbody>
   <tr><td>사용자별 권한</td><td>뷰어</td><td>가정통신문·안내 자료 배포</td></tr>
@@ -114,6 +114,27 @@ th{color:var(--mut);font-weight:500;font-size:14px}
     <div class="f"><label for="durl">구글 문서·시트·슬라이드 주소 붙여넣기</label><input id="durl" placeholder="https://docs.google.com/document/d/…/edit" autocomplete="off"></div>
     <div id="urlout"></div>
   </div>
+
+  <h3>긴 주소 줄이기 — 숏.한국 · Bitly</h3>
+  <p class="lead">위 도구로 만든 /copy·/preview 링크를 짧게 줄이고 QR로 받아 칠판·가정통신문에 붙입니다. <b>배포할 최종 링크를 먼저 만든 뒤</b> 줄이세요.</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>구분</th><th>숏.한국</th><th>Bitly</th></tr></thead><tbody>
+  <tr><td>주소 예</td><td>숏.한국/우리반 (한글 이름 가능)</td><td>bit.ly/영문이름</td></tr>
+  <tr><td>가입</td><td>없이 사용 가능 — 비회원은 24시간에 3개까지</td><td>회원 가입 후 사용(구글 계정 로그인 가능)</td></tr>
+  <tr><td>무료 한도</td><td>비회원 하루 3개</td><td>한 달에 링크 5개, QR 2개, 원하는 뒷주소 3개</td></tr>
+  <tr><td>유효 기간</td><td>24시간 · 48시간 · 1주일 · 30일 중 선택</td><td>기간 제한 없이 유지</td></tr>
+  <tr><td>QR 코드</td><td>제공</td><td>제공(무료는 월 2개)</td></tr>
+  <tr><td>추가 기능</td><td>비밀번호 잠금, 예약 공개, 종료 일시, 접속 전 공지</td><td>클릭 수 확인(무료는 제한적)</td></tr>
+  <tr><td>이럴 때</td><td>오늘 수업·이번 주 행사처럼 짧게 쓰는 링크, 한글 주소로 쉽게 불러 줄 때</td><td>한 학기 내내 쓰는 링크(학급 홈, 상시 신청서)</td></tr>
+  </tbody></table></div>
+  <div class="row" style="margin-top:12px">
+    <div class="card" style="margin:0"><h4>숏.한국으로 줄이기</h4>
+      <ol style="margin:0;padding-left:20px"><li>숏.한국 접속</li><li>원본 주소 붙여넣기</li><li>원하는 이름 입력 (예: 상담신청)</li><li>유효 기간 선택 — 연수·행사는 1주일, 신청 기간이 길면 30일</li><li>[링크 줄이기] → 짧은 주소 복사·QR 받기</li></ol>
+      <p style="margin:12px 0 0"><a class="btn" style="display:inline-block;text-decoration:none" href="https://xn--0p4b.xn--3e0b707e/">숏.한국 열기</a></p></div>
+    <div class="card" style="margin:0"><h4>Bitly로 줄이기</h4>
+      <ol style="margin:0;padding-left:20px"><li>bitly.com 접속 → 로그인(구글 계정)</li><li>[Create new] → Link 선택</li><li>원본 주소 붙여넣기</li><li>Back-half에 원하는 뒷주소 입력 (영문·숫자)</li><li>[Create] → 짧은 주소 복사, 필요하면 QR 만들기</li></ol>
+      <p style="margin:12px 0 0"><a class="btn" style="display:inline-block;text-decoration:none" href="https://bitly.com">bitly.com 열기</a></p></div>
+  </div>
+  <div class="warn"><b>주의</b> 단축 주소는 누구나 열 수 있으므로 개인정보가 담긴 문서는 줄이지 말고 '제한됨'으로 이름 지정 공유를 하세요. 숏.한국 링크는 고른 기간이 지나면 열리지 않으니 신청 마감일보다 넉넉히 고릅니다. Bitly 무료 링크는 이동 전에 안내 화면이 보일 수 있다는 이용 후기가 있어, 배포 전에 직접 한 번 열어 확인하세요. 두 서비스의 무료 한도는 바뀔 수 있습니다(2026.12. 기준).</div>
 </section>
 
 <section class="view" id="v-form">
@@ -350,7 +371,7 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const VIEWS=[['intro','시작','도입 5분'],['share','1부 공유','20분'],['form','2부 설문','25분'],['auto','3부 자동 생성','35분'],['suno','4부 SUNO','25분'],['wrap','정리','5분']];
 const STEPS={
  intro:['크롬 브라우저에서 구글 계정으로 로그인했다','gemini.google.com이 열리는지 확인했다 (학교 계정에서 막히면 개인 계정)','suno.com에 구글 계정으로 가입·로그인했다','강사가 준 모둠 활동지 링크를 열 수 있다'],
- share:['강사의 [사본 만들기] 링크로 활동지를 내 드라이브에 복제했다','[공유] → 짝의 이메일을 댓글 작성자로 추가했다 (이메일 알림 해제)','짝의 문서에 댓글을 달고, 내 문서의 댓글을 해결 처리했다','모둠 편집 링크로 공동 활동지에 이름과 아이디어 1줄을 썼다','일반 액세스를 바꿔 본 뒤 제한됨으로 되돌렸다','아래 URL 바꾸기 도구로 /copy 링크를 만들어 보았다'],
+ share:['강사의 [사본 만들기] 링크로 활동지를 내 드라이브에 복제했다','[공유] → 짝의 이메일을 댓글 작성자로 추가했다 (이메일 알림 해제)','짝의 문서에 댓글을 달고, 내 문서의 댓글을 해결 처리했다','모둠 편집 링크로 공동 활동지에 이름과 아이디어 1줄을 썼다','일반 액세스를 바꿔 본 뒤 제한됨으로 되돌렸다','아래 URL 바꾸기 도구로 /copy 링크를 만들어 보았다','숏.한국 또는 Bitly로 /copy 링크를 줄이고 QR을 받아 보았다'],
  form:['forms.google.com → 빈 양식 → 제목·설명(상담 기간·문의처) 입력','표의 7문항을 추가하고 유형·필수를 설정했다 (날짜 문항 포함)','학번 문항에 응답 확인(정규 표현식 일치 ^[0-9]{5}$)을 걸었다','[설정] → 이메일 주소 수집을 설정했다','[응답] → Sheets에 연결 → 새 스프레드시트 만들기','[게시] → 링크 복사(단축 URL) → 짝에게 전달','짝의 신청서에 학부모 역할로 응답하고 4자리 학번 오류를 확인했다'],
  auto:['위 도구로 프롬프트 ①을 만들어 Gemini에 넣고 문항·정답을 검토했다','같은 대화창에 프롬프트 ②를 넣어 const QUIZ 코드를 받았다','코드 합치기 도구에 붙여넣고 [검사하고 코드 만들기] → 전체 복사','script.google.com → 새 프로젝트 → 기존 코드 지우고 붙여넣기 → 저장','함수 createFormFromData 선택 → ▶ 실행 → 권한 허용','실행 로그의 편집 주소로 들어가 정답·배점을 확인하고 미리보기로 풀어 보았다','응답 주소를 모둠 활동지에 올렸다'],
  suno:['위 도구로 개념송 프롬프트를 만들어 Gemini에 넣고 개념 오류를 검토했다','SUNO → Create → 간단 모드로 한 줄 설명을 넣어 워밍업 곡을 만들었다','사용자 지정(Custom) 모드 → Lyrics에 가사, Styles에 태그, Title 입력 → Create','2곡 중 하나를 골라 Share → Copy link로 활동지에 올렸다','모둠 대표곡을 듣고 수업 어느 장면(도입·정리·복습)에 쓸지 댓글을 달았다'],
