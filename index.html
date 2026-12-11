@@ -2,7 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>구글 워크스페이스 &amp; AI 음악 실습</title>
-<meta name="claude:search" content="교원 기초연수용 실습 페이지로, 구글 문서 공유와 숏.한국·Bitly 단축 주소 안내, 구글 설문 만들기, Gemini와 Apps Script로 설문·퀴즈 자동 생성, SUNO로 교과 개념송 만들기를 단계별 체크리스트로 따라 합니다. 프롬프트 생성기, 문서 주소 변환기, 퀴즈 데이터 검사·코드 합치기 도구와 복사 버튼이 있습니다. 탭으로 나뉜 연수 워크북 형태입니다.">
+<meta name="claude:search" content="교원 기초연수용 실습 페이지로, 시험범위 안내·자기장학표 구글 시트 공유와 숏.한국·Bitly 단축 주소 안내, 구글 설문 만들기, Gemini와 Apps Script로 자기소개서·자기평가서·교과 문항 설문 자동 생성, SUNO로 교과 개념송 만들기를 단계별 체크리스트로 따라 합니다. 프롬프트 생성기, 문서 주소 변환기, 퀴즈 데이터 검사·코드 합치기 도구와 복사 버튼이 있습니다. 탭으로 나뉜 연수 워크북 형태입니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@700&display=swap" rel="stylesheet">
 <style>
@@ -65,7 +65,7 @@ main{padding:28px 0 64px}
 .card{border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0;background:var(--card)}
 .card h4{margin:0 0 8px;font-size:16px}
 .code{position:relative;margin:8px 0}
-.code pre{background:#0f1a1c;color:#dfe9e9;border-radius:10px;padding:14px;font:13.5px/1.55 ui-monospace,"D2Coding",monospace;white-space:pre;max-height:420px;margin:0}
+.code pre{background:#0f1a1c;color:#dfe9e9;border-radius:10px;padding:14px;font:13.5px/1.55 ui-monospace,"D2Coding",monospace;white-space:pre-wrap;word-break:break-word;max-height:420px;margin:0}
 .cp{position:absolute;top:8px;right:8px;background:var(--tl);color:#fff;border:0;border-radius:8px;padding:8px 14px;min-height:40px;cursor:pointer}
 .btn{background:var(--tl);color:#fff;border:0;border-radius:8px;padding:10px 16px;min-height:44px;cursor:pointer;font-weight:500}
 .btn.ghost{background:transparent;color:var(--tl);border:1px solid var(--tl)}
@@ -98,43 +98,78 @@ th{color:var(--mut);font-weight:500;font-size:14px}
 </section>
 
 <section class="view" id="v-share">
-  <h2>1부. 구글 문서 공유</h2>
-  <div class="goal"><b>목표</b> 누구에게, 어디까지 열어 줄지 정확히 설정하고, URL만 바꿔 사본·미리보기·PDF로 배포하며, 단축 주소·QR로 쉽게 나눠 줍니다.</div>
-  <h3>두 가지 스위치</h3>
-  <div class="scroll"><table class="stack"><thead><tr><th>구분</th><th>선택지</th><th>학교 활용</th></tr></thead><tbody>
-  <tr><td>사용자별 권한</td><td>뷰어</td><td>가정통신문·안내 자료 배포</td></tr>
-  <tr><td>사용자별 권한</td><td>댓글 작성자</td><td>동료 검토 요청, 학생 피드백</td></tr>
-  <tr><td>사용자별 권한</td><td>편집자</td><td>협의회록·모둠 활동지 공동 작성</td></tr>
-  <tr><td>일반 액세스</td><td>제한됨</td><td>개인정보·성적 관련 문서의 기본값</td></tr>
-  <tr><td>일반 액세스</td><td>우리 학교(조직)</td><td>교직원 공용 자료</td></tr>
-  <tr><td>일반 액세스</td><td>링크가 있는 모든 사용자</td><td>공개 안내문 — 편집자와 함께 쓰지 않기</td></tr>
+  <h2>1부. 구글 시트 공유 — 시험범위 안내 · 자기장학표</h2>
+  <div class="goal"><b>목표</b> 업무용 구글 시트를 만들어 동료와 함께 쓰고, 목적에 맞는 링크를 골라 단축 주소·QR로 안내합니다.</div>
+
+  <h3>먼저 기억할 것 — 링크는 두 개입니다</h3>
+  <div class="row">
+    <div class="card" style="margin:0"><h4>교사용 편집 링크</h4><p style="margin:0">함께 입력할 선생님만. 이메일(또는 학교 그룹)을 <b>편집자</b>로 추가하거나, 일반 액세스를 <b>우리 학교 + 편집자</b>로.</p></div>
+    <div class="card" style="margin:0"><h4>학생·학부모용 보기 링크</h4><p style="margin:0">일반 액세스 <b>링크가 있는 모든 사용자 + 뷰어</b>, 주소 끝을 <code>/preview</code>로 바꿔 메뉴 없이 보여 주기.</p></div>
+  </div>
+  <div class="warn"><b>사고 예방</b> 편집 링크를 줄여서 학생에게 보내면 누구나 범위를 지우거나 바꿀 수 있습니다. 단축 주소를 만들기 전에 <b>어느 링크인지</b> 꼭 확인하세요.</div>
+  <div class="scroll"><table class="stack"><thead><tr><th>구분</th><th>선택지</th><th>오늘 실습에서</th></tr></thead><tbody>
+  <tr><td>사용자별 권한</td><td>뷰어</td><td>학생·학부모가 시험범위를 보기만</td></tr>
+  <tr><td>사용자별 권한</td><td>댓글 작성자</td><td>부장님이 자기장학표에 의견만 남기기</td></tr>
+  <tr><td>사용자별 권한</td><td>편집자</td><td>출제 교사가 범위 입력, 교사가 자기장학 계획 입력</td></tr>
+  <tr><td>일반 액세스</td><td>제한됨</td><td>추가한 사람만 — 개인정보 문서의 기본값</td></tr>
+  <tr><td>일반 액세스</td><td>우리 학교(조직)</td><td>자기장학표 — 학교 계정 교사 누구나 작성</td></tr>
+  <tr><td>일반 액세스</td><td>링크가 있는 모든 사용자</td><td>시험범위 보기 링크 — 뷰어로만</td></tr>
   </tbody></table></div>
-  <h3>실습 단계</h3><ul class="steps" data-k="share"></ul>
-  <div class="card"><h4>URL 바꾸기 도구</h4>
-    <div class="f"><label for="durl">구글 문서·시트·슬라이드 주소 붙여넣기</label><input id="durl" placeholder="https://docs.google.com/document/d/…/edit" autocomplete="off"></div>
+
+  <h3>실습 1-A · 평가부 — 고사별 시험범위 안내 시트</h3>
+  <p class="lead">출제 교사들이 함께 입력하고, 학생·학부모에게는 보기 전용 짧은 주소와 QR로 안내합니다. 범위를 고치면 같은 주소에 바로 반영됩니다.</p>
+  <div class="card"><h4>표 틀 — 복사해서 새 시트 A1 칸에 붙여넣기</h4>
+    <div class="code"><pre id="tsvA"></pre><button class="cp" data-from="tsvA">표 틀 복사</button></div></div>
+  <ul class="steps" data-k="shareA"></ul>
+
+  <h3>실습 1-B · 교무부 — 자기장학표 공동 작성</h3>
+  <p class="lead">한 학기 내내 같은 주소로 선생님들이 각자 행을 채웁니다. 진행 상태는 드롭다운으로 고르게 합니다.</p>
+  <div class="card"><h4>표 틀 — 복사해서 새 시트 A1 칸에 붙여넣기</h4>
+    <div class="code"><pre id="tsvB"></pre><button class="cp" data-from="tsvB">표 틀 복사</button></div>
+    <p class="lead" style="margin:4px 0 0">※ 학교 자기장학 양식이 있으면 열 이름을 그에 맞게 바꿔 쓰세요.</p></div>
+  <ul class="steps" data-k="shareB"></ul>
+
+  <div class="card"><h4>URL 바꾸기 도구 — 보기 링크·PDF·엑셀 링크 만들기</h4>
+    <div class="f"><label for="durl">구글 시트·문서·슬라이드 주소 붙여넣기</label><input id="durl" placeholder="https://docs.google.com/spreadsheets/d/…/edit" autocomplete="off"></div>
     <div id="urlout"></div>
   </div>
 
   <h3>긴 주소 줄이기 — 숏.한국 · Bitly</h3>
-  <p class="lead">위 도구로 만든 /copy·/preview 링크를 짧게 줄이고 QR로 받아 칠판·가정통신문에 붙입니다. <b>배포할 최종 링크를 먼저 만든 뒤</b> 줄이세요.</p>
   <div class="scroll"><table class="stack"><thead><tr><th>구분</th><th>숏.한국</th><th>Bitly</th></tr></thead><tbody>
-  <tr><td>주소 예</td><td>숏.한국/우리반 (한글 이름 가능)</td><td>bit.ly/영문이름</td></tr>
+  <tr><td>오늘 실습</td><td>시험범위 보기 링크 → 숏.한국/기말범위</td><td>자기장학표 편집 링크 → bit.ly/영문이름</td></tr>
   <tr><td>가입</td><td>없이 사용 가능 — 비회원은 24시간에 3개까지</td><td>회원 가입 후 사용(구글 계정 로그인 가능)</td></tr>
   <tr><td>무료 한도</td><td>비회원 하루 3개</td><td>한 달에 링크 5개, QR 2개, 원하는 뒷주소 3개</td></tr>
   <tr><td>유효 기간</td><td>24시간 · 48시간 · 1주일 · 30일 중 선택</td><td>기간 제한 없이 유지</td></tr>
   <tr><td>QR 코드</td><td>제공</td><td>제공(무료는 월 2개)</td></tr>
   <tr><td>추가 기능</td><td>비밀번호 잠금, 예약 공개, 종료 일시, 접속 전 공지</td><td>클릭 수 확인(무료는 제한적)</td></tr>
-  <tr><td>이럴 때</td><td>오늘 수업·이번 주 행사처럼 짧게 쓰는 링크, 한글 주소로 쉽게 불러 줄 때</td><td>한 학기 내내 쓰는 링크(학급 홈, 상시 신청서)</td></tr>
+  <tr><td>이럴 때</td><td>시험 기간처럼 정해진 기간만 쓰는 안내, 한글 주소로 불러 줄 때</td><td>한 학기 내내 쓰는 링크(자기장학표, 상시 신청서)</td></tr>
   </tbody></table></div>
   <div class="row" style="margin-top:12px">
     <div class="card" style="margin:0"><h4>숏.한국으로 줄이기</h4>
-      <ol style="margin:0;padding-left:20px"><li>숏.한국 접속</li><li>원본 주소 붙여넣기</li><li>원하는 이름 입력 (예: 상담신청)</li><li>유효 기간 선택 — 연수·행사는 1주일, 신청 기간이 길면 30일</li><li>[링크 줄이기] → 짧은 주소 복사·QR 받기</li></ol>
+      <ol style="margin:0;padding-left:20px"><li>숏.한국 접속</li><li>/preview 보기 링크 붙여넣기</li><li>원하는 이름 입력 (예: 기말범위)</li><li>유효 기간 선택 — 시험 끝날 때까지 넉넉히(30일)</li><li>[링크 줄이기] → 짧은 주소 복사·QR 받기</li></ol>
       <p style="margin:12px 0 0"><a class="btn" style="display:inline-block;text-decoration:none" href="https://xn--0p4b.xn--3e0b707e/">숏.한국 열기</a></p></div>
     <div class="card" style="margin:0"><h4>Bitly로 줄이기</h4>
-      <ol style="margin:0;padding-left:20px"><li>bitly.com 접속 → 로그인(구글 계정)</li><li>[Create new] → Link 선택</li><li>원본 주소 붙여넣기</li><li>Back-half에 원하는 뒷주소 입력 (영문·숫자)</li><li>[Create] → 짧은 주소 복사, 필요하면 QR 만들기</li></ol>
+      <ol style="margin:0;padding-left:20px"><li>bitly.com 접속 → 로그인(구글 계정)</li><li>[Create new] → Link 선택</li><li>자기장학표 편집 링크 붙여넣기</li><li>Back-half에 원하는 뒷주소 입력 (영문·숫자)</li><li>[Create] → 짧은 주소 복사, 필요하면 QR 만들기</li></ol>
       <p style="margin:12px 0 0"><a class="btn" style="display:inline-block;text-decoration:none" href="https://bitly.com">bitly.com 열기</a></p></div>
   </div>
-  <div class="warn"><b>주의</b> 단축 주소는 누구나 열 수 있으므로 개인정보가 담긴 문서는 줄이지 말고 '제한됨'으로 이름 지정 공유를 하세요. 숏.한국 링크는 고른 기간이 지나면 열리지 않으니 신청 마감일보다 넉넉히 고릅니다. Bitly 무료 링크는 이동 전에 안내 화면이 보일 수 있다는 이용 후기가 있어, 배포 전에 직접 한 번 열어 확인하세요. 두 서비스의 무료 한도는 바뀔 수 있습니다(2026.12. 기준).</div>
+  <div class="warn"><b>주의</b> 단축 주소는 누구나 열 수 있습니다. 개인정보 문서는 줄이지 말고, 편집 링크는 교사에게만 보내세요. 숏.한국 링크는 고른 기간이 지나면 열리지 않습니다. Bitly 무료 링크는 이동 전에 안내 화면이 보일 수 있다는 이용 후기가 있어 배포 전에 직접 열어 확인하세요. 무료 한도는 바뀔 수 있습니다(2026.12. 기준).</div>
+
+  <h3>메신저 안내문 — 복사해서 링크만 바꾸기</h3>
+  <div class="code"><pre id="msgA1">[평가부] 2026학년도 2학기 2차 지필평가 시험범위 입력 요청
+
+선생님들, 아래 시트에 담당 과목 시험 범위를 ○월 ○일(○)까지 입력해 주세요.
+▶ 입력 링크: (교사용 편집 링크)
+※ 머리글과 시험일·교시는 평가부에서 관리하여 수정되지 않습니다.</pre><button class="cp" data-from="msgA1">복사</button></div>
+  <div class="code"><pre id="msgA2">[평가부] 2학기 2차 지필평가 시험범위 안내
+
+▶ 시험범위 보기: 숏.한국/기말범위 (QR 첨부)
+※ 범위가 바뀌면 같은 주소에 바로 반영됩니다. 시험 종료 후 주소가 만료됩니다.</pre><button class="cp" data-from="msgA2">복사</button></div>
+  <div class="code"><pre id="msgB">[교무부] 2026학년도 자기장학 계획·실천표 공동 작성 안내
+
+▶ 작성 링크: bit.ly/○○○○ (학기 내내 같은 주소)
+1) 본인 이름 행에 자기장학 주제·실천 방법·시기를 입력해 주세요.
+2) 진행 상태는 칸의 드롭다운에서 선택합니다.
+3) 다른 선생님 행은 수정하지 말아 주세요. (실수로 지워져도 버전 기록으로 복원 가능)</pre><button class="cp" data-from="msgB">복사</button></div>
 </section>
 
 <section class="view" id="v-form">
@@ -156,40 +191,101 @@ th{color:var(--mut);font-weight:500;font-size:14px}
 </section>
 
 <section class="view" id="v-auto">
-  <h2>3부. Gemini + Apps Script로 퀴즈 자동 생성</h2>
-  <div class="goal"><b>목표</b> 문항은 Gemini가, 설문은 코드가 만듭니다. 정답·배점·해설까지 한 번에 들어갑니다.</div>
-  <h3>① 문항 만들기 프롬프트</h3>
-  <div class="card"><div class="row f">
-    <div><label for="p_lv">학교급·학년</label><input id="p_lv" value="중학교 1학년"></div>
-    <div><label for="p_sb">교과</label><input id="p_sb" value="정보"></div>
-    <div><label for="p_un">단원·학습 주제</label><input id="p_un" value="알고리즘의 조건과 표현 방법"></div>
-    <div><label for="p_n">채점 문항 수(객관식+체크박스)</label><select id="p_n"><option>3</option><option selected>4</option><option>5</option></select></div>
+  <h2>3부. Gemini에게 부탁해 설문 자동으로 만들기</h2>
+  <div class="goal"><b>목표</b> 예시 프롬프트로 Gemini에게 문항을 받고, 교사가 확인·수정한 뒤, Gemini가 써 준 Apps Script 코드를 실행해 구글 설문을 자동으로 만듭니다.</div>
+
+  <h3>흐름 — 4번 주고받으면 설문이 생깁니다</h3>
+  <div class="scroll"><table class="stack"><thead><tr><th>단계</th><th>누가</th><th>무엇을</th></tr></thead><tbody>
+  <tr><td>1. 문항 요청</td><td>교사 → Gemini</td><td>아래에서 고른 예시 프롬프트 ① 붙여넣기</td></tr>
+  <tr><td>2. 확인·수정</td><td>교사 → Gemini</td><td>확인표로 검토하고 고칠 점을 말로 요청</td></tr>
+  <tr><td>3. 코드 요청</td><td>교사 → Gemini</td><td>프롬프트 ② (막무가내·핵심·자세한 중 하나)로 Apps Script 코드 받기</td></tr>
+  <tr><td>4. 실행</td><td>교사 → Apps Script</td><td>붙여넣고 ▶ 실행 → 설문 완성</td></tr>
+  </tbody></table></div>
+
+  <h3>① 만들 설문 고르기 — 셋 중 하나</h3>
+  <div class="row" id="scPick" role="group" aria-label="실습 예시 선택">
+    <button class="chip sc" data-sc="intro" aria-pressed="true" style="border-radius:12px;padding:14px;text-align:left"><b>자기소개서 설문</b><br><small>학기 초 학생 이해 · 담임·교과</small></button>
+    <button class="chip sc" data-sc="self" aria-pressed="false" style="border-radius:12px;padding:14px;text-align:left"><b>학생 자기평가서</b><br><small>수행평가 후 성찰 · 세특 참고</small></button>
+    <button class="chip sc" data-sc="quiz" aria-pressed="false" style="border-radius:12px;padding:14px;text-align:left"><b>교과 문항(퀴즈)</b><br><small>형성평가 · 정답·배점·해설</small></button>
   </div>
-  <div class="f" style="margin-top:10px"><label for="p_std">성취기준(선택)</label><input id="p_std" placeholder="예) [9정03-01] …"></div>
-  <div class="code"><pre id="pr1"></pre><button class="cp" data-from="pr1">복사</button></div></div>
-  <h3>② 코드 데이터로 바꾸는 프롬프트 (같은 대화창에)</h3>
-  <div class="code"><pre id="pr2"></pre><button class="cp" data-from="pr2">복사</button></div>
-  <h3>③ 코드 합치기 — Gemini 결과를 붙여넣으면 검사 후 완성 코드를 만들어 줍니다</h3>
-  <div class="card">
+
+  <div class="card scp" data-sc="intro">
+    <div class="row f">
+      <div><label for="a_lv">학교급·학년</label><input id="a_lv" value="고등학교 1학년"></div>
+      <div><label for="a_use">누가 쓰나</label><select id="a_use"><option>담임교사(학급 운영)</option><option>교과 교사(첫 수업)</option></select></div>
+      <div><label for="a_n">문항 수</label><select id="a_n"><option>8</option><option selected>10</option><option>12</option></select></div>
+    </div>
+  </div>
+  <div class="card scp" data-sc="self" hidden>
+    <div class="row f">
+      <div><label for="b_lv">학교급·학년</label><input id="b_lv" value="고등학교 1학년"></div>
+      <div><label for="b_sb">교과</label><input id="b_sb" value="정보"></div>
+      <div><label for="b_task">단원·수행평가명</label><input id="b_task" value="데이터 분석 프로젝트"></div>
+    </div>
+    <div class="f" style="margin-top:10px"><label for="b_el">평가 요소 (줄마다 하나)</label><textarea id="b_el" style="min-height:90px">문제 정의
+데이터 수집과 정리
+분석 결과 해석
+협업과 발표</textarea></div>
+  </div>
+  <div class="card scp" data-sc="quiz" hidden>
+    <div class="row f">
+      <div><label for="p_lv">학교급·학년</label><input id="p_lv" value="중학교 1학년"></div>
+      <div><label for="p_sb">교과</label><input id="p_sb" value="정보"></div>
+      <div><label for="p_un">단원·학습 주제</label><input id="p_un" value="알고리즘의 조건과 표현 방법"></div>
+      <div><label for="p_n">채점 문항 수</label><select id="p_n"><option>3</option><option selected>4</option><option>5</option></select></div>
+    </div>
+    <div class="f" style="margin-top:10px"><label for="p_std">성취기준(선택)</label><input id="p_std" placeholder="예) [9정03-01] …"></div>
+  </div>
+
+  <h3>② 프롬프트 ① — 문항 요청 (Gemini에 붙여넣기)</h3>
+  <div class="code"><pre id="pr1"></pre><button class="cp" data-from="pr1">복사</button></div>
+  <p><a class="btn" style="display:inline-block;text-decoration:none" href="https://gemini.google.com">Gemini 열기</a></p>
+
+  <h3>③ 문항 확인 — 코드로 바꾸기 전에 꼭</h3>
+  <div class="card"><ul id="chk" style="margin:0;padding-left:20px"></ul></div>
+  <p class="lead">고칠 점은 같은 대화창에 말로 요청합니다. 예시:</p>
+  <div class="chips" id="fixes"></div>
+
+  <h3>④ 프롬프트 ② — Apps Script 코드 요청 (같은 대화창에, 셋 중 하나)</h3>
+  <div class="scroll"><table class="stack"><thead><tr><th>버전</th><th>장점</th><th>생길 수 있는 일</th></tr></thead><tbody>
+  <tr><td>1. 막무가내</td><td>가장 쉬움 — 한마디면 끝</td><td>함수 이름이 매번 다름, 설문 주소를 드라이브에서 찾아야 함, 퀴즈 설정이 빠질 수 있음</td></tr>
+  <tr><td>2. 핵심</td><td>한 줄로 함수 이름·주소 출력·퀴즈 여부까지</td><td>선형 배율·응답 시트 같은 세부 설정은 빠질 수 있음</td></tr>
+  <tr><td>3. 자세한</td><td>유형·이메일 수집·응답 시트까지 원하는 대로</td><td>프롬프트가 길다</td></tr>
+  </tbody></table></div>
+  <h4 style="margin:16px 0 4px">1. 막무가내 버전</h4>
+  <div class="code"><pre id="prV1">이 설문을 앱스스크립트로 만들어 줘.</pre><button class="cp" data-from="prV1">복사</button></div>
+  <h4 style="margin:16px 0 4px">2. 핵심 버전 (추천)</h4>
+  <div class="code"><pre id="prV2"></pre><button class="cp" data-from="prV2">복사</button></div>
+  <h4 style="margin:16px 0 4px">3. 자세한 버전</h4>
+  <div class="card f" style="display:flex;gap:10px;align-items:center;margin:4px 0 8px"><input type="checkbox" id="opt_sheet" checked style="width:22px;height:22px;accent-color:var(--tl)"><label for="opt_sheet" style="margin:0;color:var(--ink)">응답을 모을 구글 시트도 함께 만들기 (자기평가서는 생기부 참고용으로 권장)</label></div>
+  <div class="code"><pre id="prCode"></pre><button class="cp" data-from="prCode">복사</button></div>
+  <p class="lead">같은 설문으로 세 버전을 차례로 요청해 결과 코드를 비교해 보면, 프롬프트를 자세히 쓸수록 무엇이 달라지는지 바로 보입니다.</p>
+
+  <h3>⑤ 실행 단계</h3><ul class="steps" data-k="auto"></ul>
+  <div class="warn"><b>권한 승인 화면</b> 'Google에서 확인하지 않은 앱'이 보이면 [고급] → [(프로젝트명)(으)로 이동] → [허용]. 내가 만든 스크립트를 구글이 심사하지 않았다는 뜻이며 정상 절차입니다. 학생 이름·성적 같은 개인정보는 Gemini에 넣지 마세요.</div>
+
+  <h3>오류가 나면 — 프롬프트 ③</h3>
+  <div class="code"><pre id="pr3">아래 오류가 났어. 원인을 한 줄로 설명하고, 고친 전체 코드를 다시 한 블록으로 줘.
+
+[오류 메시지]
+(실행 로그의 빨간 오류 문장을 그대로 붙여넣기)</pre><button class="cp" data-from="pr3">복사</button></div>
+  <div class="scroll"><table class="stack"><thead><tr><th>증상</th><th>해결</th></tr></thead><tbody id="trb"></tbody></table></div>
+
+  <details class="card" style="margin-top:18px"><summary style="cursor:pointer;font-weight:700;min-height:32px">2~3번 고쳐도 안 될 때 — 안전 경로(검증된 코드 틀에 문항만 넣기)</summary>
+    <p class="lead">Gemini에게 코드 대신 문항 데이터만 받아, 검사 후 검증된 코드 틀과 합칩니다. 단답·장문·객관식·체크박스만 지원합니다.</p>
+    <h4>데이터 요청 프롬프트</h4>
+    <div class="code"><pre id="pr2"></pre><button class="cp" data-from="pr2">복사</button></div>
     <div class="f"><label for="qin">Gemini가 준 <code>const QUIZ = { … };</code> 붙여넣기</label><textarea id="qin" spellcheck="false" placeholder="const QUIZ = { title: '…', … };"></textarea></div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn" id="qgo">검사하고 코드 만들기</button><button class="btn ghost" id="qs1">수업 예시 넣기</button><button class="btn ghost" id="qs2">업무 예시 넣기</button></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn" id="qgo">검사하고 코드 만들기</button><button class="btn ghost" id="qs1">퀴즈 예시 넣기</button><button class="btn ghost" id="qs2">설문 예시 넣기</button></div>
     <div id="qmsg"></div>
     <div class="code" id="qoutw" hidden><pre id="qout"></pre><button class="cp" data-from="qout">전체 복사</button></div>
-  </div>
-  <h3>④ 실행 단계</h3><ul class="steps" data-k="auto"></ul>
-  <div class="warn"><b>권한 승인 화면</b> 'Google에서 확인하지 않은 앱'이 보이면 [고급] → [(프로젝트명)(으)로 이동] → [허용]. 내가 만든 스크립트를 구글이 심사하지 않았다는 뜻이며 정상 절차입니다. AI가 만든 정답·해설은 반드시 교사가 검토하세요.</div>
-  <h3>도전 — 코드 전체를 Gemini에게 맡기기</h3>
-  <div class="code"><pre id="pr3">위 문항으로 구글 설문(퀴즈)을 자동으로 만드는 Google Apps Script 코드를 작성해 줘.
-- FormApp만 사용하고, 실행할 함수는 createQuiz 하나로 만들어 줘
-- 퀴즈 모드(setIsQuiz)로 정답·배점·정답/오답 피드백을 설정해 줘
-- 응답자 이메일을 수집하고, 마지막에 편집 주소와 응답 주소를 Logger.log로 출력해 줘
-- 비전공 교사가 읽을 수 있게 한국어 주석을 달아 줘</pre><button class="cp" data-from="pr3">복사</button></div>
-  <div class="scroll"><table class="stack"><thead><tr><th>증상</th><th>해결</th></tr></thead><tbody id="trb"></tbody></table></div>
+    <p class="lead">완성 코드는 함수 <code>createFormFromData</code>를 선택해 실행합니다.</p>
+  </details>
 </section>
 
 <section class="view" id="v-suno">
   <h2>4부. SUNO로 교과 개념송 만들기</h2>
-  <div class="goal"><b>목표</b> 3부 퀴즈 단원의 핵심 개념으로 가사를 만들고 SUNO로 곡을 생성해 수업 활용 장면을 정합니다.</div>
+  <div class="goal"><b>목표</b> 내 수업 단원의 핵심 개념으로 가사를 만들고 SUNO로 곡을 생성해 수업 활용 장면을 정합니다.</div>
   <h3>① 개념송 가사 프롬프트</h3>
   <div class="card"><div class="row f">
     <div><label for="s_lv">학교급·학년</label><input id="s_lv" value="중학교 1학년"></div>
@@ -368,30 +464,35 @@ const KEY='gwai-practice-v1';
 let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){st={}}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 
-const VIEWS=[['intro','시작','도입 5분'],['share','1부 공유','20분'],['form','2부 설문','25분'],['auto','3부 자동 생성','35분'],['suno','4부 SUNO','25분'],['wrap','정리','5분']];
+const VIEWS=[['intro','시작','도입 5분'],['share','1부 시트 공유','20분'],['form','2부 설문','25분'],['auto','3부 자동 생성','35분'],['suno','4부 SUNO','25분'],['wrap','정리','5분']];
 const STEPS={
- intro:['크롬 브라우저에서 구글 계정으로 로그인했다','gemini.google.com이 열리는지 확인했다 (학교 계정에서 막히면 개인 계정)','suno.com에 구글 계정으로 가입·로그인했다','강사가 준 모둠 활동지 링크를 열 수 있다'],
- share:['강사의 [사본 만들기] 링크로 활동지를 내 드라이브에 복제했다','[공유] → 짝의 이메일을 댓글 작성자로 추가했다 (이메일 알림 해제)','짝의 문서에 댓글을 달고, 내 문서의 댓글을 해결 처리했다','모둠 편집 링크로 공동 활동지에 이름과 아이디어 1줄을 썼다','일반 액세스를 바꿔 본 뒤 제한됨으로 되돌렸다','아래 URL 바꾸기 도구로 /copy 링크를 만들어 보았다','숏.한국 또는 Bitly로 /copy 링크를 줄이고 QR을 받아 보았다'],
+ intro:['크롬 브라우저에서 구글 계정으로 로그인했다','gemini.google.com이 열리는지 확인했다 (학교 계정에서 막히면 개인 계정)','suno.com에 구글 계정으로 가입·로그인했다','강사가 준 연수 공유 시트 링크를 열 수 있다'],
+ shareA:['sheets.new 로 새 시트를 열고 제목을 \'2026학년도 2학기 2차 지필평가 시험범위\'로 정했다','위 [표 틀 복사] → A1 칸 클릭 → Ctrl+V로 붙여넣었다','보기 → 고정 → 1행으로 머리글을 고정했다','[공유] → 짝(출제 교사 역할)을 편집자로 추가 → 짝이 자기 과목 범위를 입력했다','데이터 → 시트 및 범위 보호 → 1행과 시험일·교시 열을 \'나만 수정\'으로 잠갔다','일반 액세스를 \'링크가 있는 모든 사용자 · 뷰어\'로 바꾸고 URL 도구로 /preview 보기 링크를 만들었다','숏.한국에 보기 링크를 넣어 \'기말범위\' 주소(30일)와 QR을 받고, 안내문 두 개를 완성했다'],
+ shareB:['sheets.new → 제목 \'2026학년도 자기장학 계획·실천표\' → 표 틀을 A1에 붙여넣었다','진행 상태(G열) 선택 → 삽입 → 드롭다운 → 계획 / 진행 중 / 완료 (색 지정)','1행 머리글을 보호했다 (데이터 → 시트 및 범위 보호 → \'경고 표시\' 또는 \'나만 수정\')','[공유] → 학교 계정이면 일반 액세스 \'우리 학교 · 편집자\', 개인 계정이면 짝 이메일을 편집자로 추가','Bitly로 편집 링크를 줄였다 (학기 내내 쓰는 주소)','메신저 안내문 예시를 복사해 링크를 바꿔 넣었다','짝이 자기 행을 작성한 뒤 파일 → 버전 기록 → 버전 기록 보기로 누가 무엇을 고쳤는지 확인했다'],
  form:['forms.google.com → 빈 양식 → 제목·설명(상담 기간·문의처) 입력','표의 7문항을 추가하고 유형·필수를 설정했다 (날짜 문항 포함)','학번 문항에 응답 확인(정규 표현식 일치 ^[0-9]{5}$)을 걸었다','[설정] → 이메일 주소 수집을 설정했다','[응답] → Sheets에 연결 → 새 스프레드시트 만들기','[게시] → 링크 복사(단축 URL) → 짝에게 전달','짝의 신청서에 학부모 역할로 응답하고 4자리 학번 오류를 확인했다'],
- auto:['위 도구로 프롬프트 ①을 만들어 Gemini에 넣고 문항·정답을 검토했다','같은 대화창에 프롬프트 ②를 넣어 const QUIZ 코드를 받았다','코드 합치기 도구에 붙여넣고 [검사하고 코드 만들기] → 전체 복사','script.google.com → 새 프로젝트 → 기존 코드 지우고 붙여넣기 → 저장','함수 createFormFromData 선택 → ▶ 실행 → 권한 허용','실행 로그의 편집 주소로 들어가 정답·배점을 확인하고 미리보기로 풀어 보았다','응답 주소를 모둠 활동지에 올렸다'],
- suno:['위 도구로 개념송 프롬프트를 만들어 Gemini에 넣고 개념 오류를 검토했다','SUNO → Create → 간단 모드로 한 줄 설명을 넣어 워밍업 곡을 만들었다','사용자 지정(Custom) 모드 → Lyrics에 가사, Styles에 태그, Title 입력 → Create','2곡 중 하나를 골라 Share → Copy link로 활동지에 올렸다','모둠 대표곡을 듣고 수업 어느 장면(도입·정리·복습)에 쓸지 댓글을 달았다'],
- wrap:['문서를 댓글 작성자로 공유하고 일반 액세스를 제한됨으로 관리할 수 있다','/copy 링크로 원본을 지키며 활동지를 배포할 수 있다','개인정보 동의·응답 확인·응답 시트가 연결된 설문을 게시할 수 있다','Gemini 문항을 Apps Script로 구글 퀴즈로 자동 생성할 수 있다','AI 가사와 SUNO로 개념송을 만들어 공유할 수 있다']
+ auto:['셋 중 하나를 고르고 입력칸을 내 상황에 맞게 바꿨다','프롬프트 ①을 복사해 Gemini에 붙여넣고 문항을 받았다','확인표로 검토하고 고칠 점을 같은 대화창에 요청했다','프롬프트 ② 세 버전 중 하나(추천: 핵심 버전)를 붙여넣어 Apps Script 코드를 받아 복사했다','script.google.com → 새 프로젝트 → 기존 코드 지우고 붙여넣기 → 저장','함수 선택 상자에서 함수 선택(핵심·자세한 버전은 createForm) → ▶ 실행 → 권한 허용 (오류면 프롬프트 ③)','실행 로그의 주소로 설문을 열어 미리보기로 응답해 보고, 응답 주소를 연수 공유 시트에 올렸다'],
+ suno:['내 수업 단원의 핵심 개념을 넣어 개념송 프롬프트를 만들고 Gemini 결과의 개념 오류를 검토했다','SUNO → Create → 간단 모드로 한 줄 설명을 넣어 워밍업 곡을 만들었다','사용자 지정(Custom) 모드 → Lyrics에 가사, Styles에 태그, Title 입력 → Create','2곡 중 하나를 골라 Share → Copy link로 연수 공유 시트에 올렸다','모둠 대표곡을 듣고 수업 어느 장면(도입·정리·복습)에 쓸지 공유 시트에 적었다'],
+ wrap:['교사용 편집 링크와 학생·학부모용 보기 링크를 구분해 시트를 공유할 수 있다','범위 보호·드롭다운·버전 기록으로 공동 작성 시트를 관리할 수 있다','숏.한국·Bitly로 목적에 맞는 단축 주소와 QR을 만들어 안내할 수 있다','개인정보 동의·응답 확인·응답 시트가 연결된 설문을 게시할 수 있다','Gemini에게 문항과 Apps Script 코드를 받아 구글 설문을 자동 생성할 수 있다','AI 가사와 SUNO로 개념송을 만들어 공유할 수 있다']
 };
-const SCHED=[['00:00–00:05','도입','연수 흐름 안내'],['00:05–00:25','1부 문서 공유','모둠 활동지 공동 작성'],['00:25–00:50','2부 구글 설문','업무: 학부모 상담 신청서'],['00:50–00:55','휴식',''],['00:55–01:30','3부 자동 생성','수업: 형성평가 퀴즈'],['01:30–01:55','4부 SUNO','수업: 교과 개념송'],['01:55–02:00','정리','내일 적용할 업무 정하기']];
+const SCHED=[['00:00–00:05','도입','연수 흐름 안내'],['00:05–00:25','1부 시트 공유','업무: 시험범위 안내·자기장학표'],['00:25–00:50','2부 구글 설문','업무: 학부모 상담 신청서'],['00:50–00:55','휴식',''],['00:55–01:30','3부 자동 생성','택1: 자기소개서·자기평가서·교과 문항'],['01:30–01:55','4부 SUNO','수업: 교과 개념송'],['01:55–02:00','정리','내일 적용할 업무 정하기']];
 const FQ=[['1','개인정보 수집·이용 동의','객관식','동의함/동의하지 않음, 필수'],['2','학생 학번','단답형','필수, 응답 확인(숫자 5자리)'],['3','학생 이름','단답형','필수'],['4','상담 방식','객관식','대면/전화/화상, 필수'],['5','희망 날짜','날짜','필수'],['6','희망 시간대','체크박스','15–16시/16–17시/17–18시/기타'],['7','상담 희망 내용','장문형','선택']];
 const ALT=[['업무','방과후학교 수강 신청','체크박스 + 섹션 분기'],['업무','현장체험학습 참가 동의서','객관식 + 단답 + 장문'],['업무','교직원 연수 수요 조사','체크박스 + 객관식 그리드'],['수업','단원 도입 사전 진단','선형 배율 + 장문'],['수업','모둠 편성 희망 조사','객관식 + 체크박스'],['수업','수행평가 자기·동료 평가','객관식 그리드 + 장문']];
-const TRB=[['SyntaxError(구문 오류)','const QUIZ = { 부터 }; 까지 빠짐없이 다시 복사 — 위 코드 합치기 도구로 먼저 검사'],['정답이 표시되지 않음','answer 글자를 보기와 띄어쓰기까지 똑같이'],['다른 함수가 실행됨','상단 함수 선택 상자에서 createFormFromData 선택'],['설문이 어디 있는지 모름','실행 로그 주소 또는 드라이브 최근 문서함'],['오류 문장이 이해되지 않음','오류를 그대로 Gemini에 붙여 "고친 전체 코드를 다시 줘"']];
+const TRB=[['함수 선택 상자에 createForm이 없음','저장(Ctrl+S) 확인. 막무가내 버전은 Gemini가 지은 함수 이름(코드의 function 다음 단어)을 선택'],['setEmailCollectionType 관련 오류','프롬프트 ③으로 "setCollectEmail(true)로 바꿔 줘" 요청'],['createChoice 관련 오류(퀴즈 아님)','"퀴즈가 아니니 정답 표시 없이 보기만 넣어 줘" 요청'],['선형 배율 라벨 오류','"addScaleItem에 setBounds(1,5)와 setLabels를 넣어 줘" 요청'],['실행은 됐는데 설문이 안 보임','실행 로그 주소 또는 드라이브 최근 문서함 확인'],['실행할 때마다 설문이 하나씩 더 생김','정상 — 필요 없는 사본은 드라이브에서 삭제']];
 const STY=['catchy pop','clear vocals','simple repetitive melody','ukulele','110 bpm','upbeat hip-hop','rhythmic rap verses','catchy hook','children\'s song','acoustic guitar','bright synth','group chant chorus','emotional ballad','piano'];
 
 /* progress + tabs */
-const cnt=k=>STEPS[k].filter((_,i)=>st[k+i]).length;
+const GRP={share:['shareA','shareB']};
+const keys=k=>GRP[k]||[k];
+const cnt=k=>keys(k).reduce((n,g)=>n+STEPS[g].filter((_,i)=>st[g+i]).length,0);
+const tot=k=>keys(k).reduce((n,g)=>n+STEPS[g].length,0);
 function renderProg(){
-  $('#prog').innerHTML=VIEWS.slice(1,5).map(([k,n,t])=>{const p=Math.round(cnt(k)/STEPS[k].length*100);return `<a href="#${k}"><b>${n}</b><small>${t} · ${p}%</small><div class="bar"><i style="width:${p}%"></i></div></a>`}).join('');
+  $('#prog').innerHTML=VIEWS.slice(1,5).map(([k,n,t])=>{const p=Math.round(cnt(k)/tot(k)*100);return `<a href="#${k}"><b>${n}</b><small>${t} · ${p}%</small><div class="bar"><i style="width:${p}%"></i></div></a>`}).join('');
 }
 $('#tabs').innerHTML=VIEWS.map(([k,n])=>`<a href="#${k}" data-v="${k}">${n}</a>`).join('');
 function route(){
   const h=location.hash.slice(1), k=VIEWS.some(v=>v[0]===h)?h:'intro';
   $$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+k));
+  $$('#tabs a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v===k)||a.dataset.v===k&&a.setAttribute('aria-current','page'));
   $$('#tabs a').forEach(a=>{if(a.dataset.v===k)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
 }
 window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
@@ -415,35 +516,99 @@ document.addEventListener('click',async e=>{
     const r=document.createRange();r.selectNodeContents(b.previousElementSibling);const s=getSelection();s.removeAllRanges();s.addRange(r);toast('선택됨 — Ctrl+C로 복사하세요')}
 });
 
+/* 1부 표 틀 */
+const TB=String.fromCharCode(9);
+const tsv=rows=>rows.map(r=>r.join(TB)).join('\n');
+$('#tsvA').textContent=tsv([['학년','교과','과목','시험일','교시','시험 범위','출제 교사','비고'],...[['국어','공통국어2'],['수학','공통수학2'],['영어','공통영어2'],['사회','한국사2'],['사회','통합사회2'],['과학','통합과학2'],['정보','정보']].map(([a,b])=>['1',a,b,'','','','',''])]);
+$('#tsvB').textContent=tsv([['번호','교사명','교과(부서)','자기장학 주제','실천 방법','실천 시기','진행 상태','성찰·결과'],...[1,2,3,4,5,6,7,8].map(n=>[String(n),'','','','','','',''])]);
+
 /* 1부 URL tool */
 function urlTool(){
   const v=$('#durl').value.trim(), m=v.match(/docs\.google\.com\/(document|spreadsheets|presentation)\/d\/([\w-]+)/);
-  if(!v){$('#urlout').innerHTML='<p class="lead">주소를 넣으면 배포용 링크 4종이 만들어집니다.</p>';return}
+  if(!v){$('#urlout').innerHTML='<p class="lead">주소를 넣으면 배포용 링크가 만들어집니다. 시트는 엑셀 링크까지 5종입니다.</p>';return}
   if(!m){$('#urlout').innerHTML='<div class="msg bad">docs.google.com/…/d/문서ID/… 형식의 주소가 아닙니다.</div>';return}
   const base=`https://docs.google.com/${m[1]}/d/${m[2]}`;
   const pdf=m[1]==='presentation'?base+'/export/pdf':base+'/export?format=pdf';
-  const L=[['사본 강제 생성 — 학생 개인 활동지',base+'/copy'],['템플릿 미리보기 + 사용 버튼',base+'/template/preview'],['메뉴 없는 읽기 화면',base+'/preview'],['바로 PDF 다운로드',pdf]];
+  const L=[['메뉴 없는 보기 화면 — 학생·학부모 안내용(숏.한국으로 줄이기)',base+'/preview'],['사본 강제 생성 — 양식 배포(각자 복사본)',base+'/copy'],['템플릿 미리보기 + 사용 버튼',base+'/template/preview'],['바로 PDF 다운로드',pdf]];
+  if(m[1]==='spreadsheets')L.push(['바로 엑셀(.xlsx) 다운로드',base+'/export?format=xlsx']);
   $('#urlout').innerHTML=L.map(([n,u],i)=>`<div class="code"><pre id="u${i}">${esc(u)}</pre><button class="cp" data-from="u${i}">복사</button></div><p class="lead" style="margin:-2px 0 10px">${n}</p>`).join('')+'<p class="lead">※ 받는 사람이 문서에 접근 권한이 있어야 작동합니다.</p>';
 }
 $('#durl').addEventListener('input',urlTool);
 
 /* 3부 prompts */
-function pr1(){
-  const g=id=>$('#'+id).value.trim(), n=+g('p_n');
-  $('#pr1').textContent=`너는 ${g('p_lv')} ${g('p_sb')} 교사야. [${g('p_un')}]에 대한 형성평가 퀴즈를 만들어 줘.
+const SCK=['intro','self','quiz'];
+let sc=SCK.includes(st.sc)?st.sc:'intro';
+const g=id=>$('#'+id).value.trim();
+const PR={
+ intro:()=>`너는 ${g('a_lv')} ${g('a_use').startsWith('담임')?'담임교사':'교과 교사'}야. 새 학기에 학생을 이해하기 위한 '자기소개서' 구글 설문 문항을 만들어 줘.
 
 [조건]
-- 1번은 '학번과 이름' 입력 문항(필수)
-- 객관식(4지선다) ${n-1}문항, 정답이 여러 개인 체크박스 1문항, 소감 서술 1문항
+- 문항 수 ${g('a_n')}개 내외, 섹션 3개: ① 기본 정보 ② 나를 소개합니다 ③ 선생님께 바라는 점
+- 문항 유형을 다양하게: 단답형, 장문형, 객관식, 체크박스, 선형 배율(1~5)
+- 기본 정보는 학번·이름만 묻기 (주소·연락처·가정 형편·건강·종교 등 민감한 정보는 묻지 않기)
+- ${g('a_use').startsWith('담임')?'관심사, 강점, 진로 희망, 학급에서 맡고 싶은 역할, 친구 관계에서 바라는 점을 포함':'이 과목에 대한 흥미와 자신감, 좋아하는 학습 방식, 이 과목에서 이루고 싶은 목표를 포함'}
+- 학생이 부담 없이 답할 수 있는 친근한 말투
+- 결과는 표로: 번호 | 섹션 | 문항 | 유형 | 선택지(있으면) | 필수 여부`,
+ self:()=>`너는 ${g('b_lv')} ${g('b_sb')} 교사야. [${g('b_task')}] 활동을 마친 학생이 작성할 '학생 자기평가서' 구글 설문 문항을 만들어 줘.
+
+[조건]
+- 1번은 학번, 2번은 이름 (단답형, 필수)
+- 아래 평가 요소마다 선형 배율(1~5) 문항 1개씩, 양 끝 라벨(1: 아쉬움, 5: 매우 잘함)과 판단 기준 한 줄 포함
+${g('b_el').split('\n').filter(Boolean).map(x=>'  · '+x).join('\n')}
+- 성찰 서술 문항 3개: 가장 잘한 점과 그 근거 / 어려웠던 점과 해결 과정 / 다음에 바꾸고 싶은 점
+- 서술 문항은 '구체적인 장면이나 산출물'을 쓰도록 안내 문구를 붙여 세특 참고 자료가 되게
+- 결과는 표로: 번호 | 문항 | 유형 | 선택지·라벨 | 필수 여부`,
+ quiz:()=>`너는 ${g('p_lv')} ${g('p_sb')} 교사야. [${g('p_un')}]에 대한 형성평가 퀴즈를 구글 설문으로 만들 문항을 만들어 줘.
+
+[조건]
+- 1번은 '학번과 이름' 입력 문항(단답형, 필수)
+- 객관식(4지선다) ${+g('p_n')-1}문항, 정답이 여러 개인 체크박스 1문항, 소감 서술 1문항
 - 객관식·체크박스는 정답, 배점(문항당 20점), 한 줄 해설 포함
 - 오답 선택지는 학생들이 자주 헷갈리는 개념으로 구성
-- 정답과 해설은 교과서 내용과 정확히 일치하게${g('p_std')?'\n- 성취기준: '+g('p_std'):''}`;
+- 정답과 해설은 교과서 내용과 정확히 일치하게${g('p_std')?'\n- 성취기준: '+g('p_std'):''}
+- 결과는 표로: 번호 | 문항 | 유형 | 선택지 | 정답 | 배점 | 해설`
+};
+const CHK={
+ intro:['문항 수와 섹션 순서가 의도대로인가','민감한 개인정보(주소·연락처·가정·건강·종교)를 묻지 않는가','척도형은 선형 배율, 여러 개 고르는 문항은 체크박스인가','필수 문항이 너무 많지 않은가 (기본 정보만 필수 권장)','학생 눈높이의 말투인가'],
+ self:['평가 요소가 수행평가 채점 기준과 일치하는가','척도 양 끝 라벨과 판단 기준이 학생에게 분명한가','서술 문항이 구체적 사례를 쓰게 유도하는가','학번·이름만 필수이고 나머지는 의도대로인가','세특 참고에 필요한 내용이 빠지지 않았는가'],
+ quiz:['정답이 정말 맞는가 — 출제 책임은 교사','보기 중 정답이 하나뿐인가 (체크박스 제외)','해설이 교과서 내용과 일치하는가','난이도와 배점이 적절한가','문항 표현이 학생에게 분명한가']
+};
+const FIX={
+ intro:['5번 문항은 체크박스로 바꿔 줘','선택지에 \'기타\'를 추가해 줘','섹션 2의 문항을 하나 줄여 줘','말투를 좀 더 부드럽게 바꿔 줘'],
+ self:['척도를 1~4로 바꿔 줘','\'협업과 발표\' 판단 기준을 더 구체적으로','서술 문항에 예시 답변 한 줄을 붙여 줘','동료 평가 문항 2개를 추가해 줘'],
+ quiz:['3번 오답 보기를 더 그럴듯하게 바꿔 줘','난이도를 한 단계 낮춰 줘','5번 해설을 중학생 수준으로 쉽게','정답 위치가 고르게 섞이게 해 줘']
+};
+function prCode(){
+  const quiz=sc==='quiz', sheet=$('#opt_sheet').checked;
+  $('#prV2').textContent=`확정한 문항으로 ${quiz?'정답·배점이 들어간 구글 퀴즈를':'구글 설문을'} 만드는 Google Apps Script 코드를 createForm 함수 하나로 작성하고, 마지막에 설문 주소를 로그로 출력해 줘.`;
+  $('#prCode').textContent=`좋아. 확정한 문항으로 구글 설문을 자동으로 만드는 Google Apps Script 코드를 작성해 줘.
+
+[코드 조건]
+- FormApp만 사용하고, 실행할 함수는 createForm 하나로
+- 문항 유형을 그대로 살려 줘: 단답 addTextItem, 장문 addParagraphTextItem, 객관식 addMultipleChoiceItem, 체크박스 addCheckboxItem, 선형 배율 addScaleItem(setBounds·setLabels), 섹션 addPageBreakItem
+- 필수 문항은 setRequired(true), 설문 제목과 설명도 넣기
+- 응답자 이메일 수집 설정 (setEmailCollectionType이 안 되면 setCollectEmail(true))
+${quiz?'- 퀴즈 모드 setIsQuiz(true), 정답은 createChoice(보기, true), 배점 setPoints, 정답·오답 피드백 설정\n':'- 퀴즈가 아니므로 createChoice에는 보기 글자만 넣기\n'}${sheet?'- SpreadsheetApp.create로 새 시트를 만들어 setDestination으로 응답 저장 위치 연결\n':''}- 마지막에 편집 주소, 응답 주소${sheet?', 응답 시트 주소':''}를 Logger.log로 출력
+- 비전공 교사가 읽을 수 있게 한국어 주석
+- 설명 없이 코드 한 블록만`;
 }
-['p_lv','p_sb','p_un','p_n','p_std'].forEach(id=>$('#'+id).addEventListener('input',pr1));
+function pr1(){
+  $('#pr1').textContent=PR[sc]();
+  $('#chk').innerHTML=CHK[sc].map(x=>`<li>${esc(x)}</li>`).join('');
+  $('#fixes').innerHTML=FIX[sc].map(x=>`<button class="chip" data-copy="${esc(x)}">${esc(x)}</button>`).join('');
+  $$('.sc').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sc===sc));
+  $$('.scp').forEach(c=>c.hidden=c.dataset.sc!==sc);
+  if(sc!=='self'&&!prCode.touched)$('#opt_sheet').checked=sc!=='quiz';
+  prCode();
+}
+$('#scPick').addEventListener('click',e=>{const b=e.target.closest('.sc');if(!b)return;sc=b.dataset.sc;st.sc=sc;save();pr1()});
+$('#fixes').addEventListener('click',async e=>{const b=e.target.closest('.chip');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.copy);toast('복사했습니다')}catch(err){toast(b.dataset.copy)}});
+$('#opt_sheet').addEventListener('change',()=>{prCode.touched=true;prCode()});
+['a_lv','a_use','a_n','b_lv','b_sb','b_task','b_el','p_lv','p_sb','p_un','p_n','p_std'].forEach(id=>$('#'+id).addEventListener('input',pr1));
 $('#pr2').textContent=`위 문항을 아래 형식의 JavaScript 코드로만 출력해 줘. 설명은 쓰지 마.
-- type 값: 단답형 'text', 서술형 'paragraph', 객관식 'radio', 체크박스 'checkbox'
+- type 값: 단답형 'text', 서술형 'paragraph', 객관식 'radio', 체크박스 'checkbox' (선형 배율은 객관식 보기 1~5로)
 - answer는 choices 안의 글자와 띄어쓰기까지 정확히 같게 (체크박스는 배열)
-- 퀴즈면 isQuiz: true, 일반 설문이면 isQuiz: false
+- 퀴즈면 isQuiz: true, 일반 설문이면 isQuiz: false (answer·points 없이)
 
 const QUIZ = {
   title: '제목',
